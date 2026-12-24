@@ -38,7 +38,7 @@ def extract_url(video: VideoSimple) -> List[Video]:
         'skip_download': True,
         # 'cookiesfrombrowser': ('firefox', ),
         "extractor_args": {'youtube': {
-            'player_client': ['web_embedded'],
+            'player_client': ['tv_samsung', 'visionos', 'web_embedded'],
             'player_skip': ['configs', 'js', 'initial_data'],
             'skip': ['https', 'dash', 'hls'],
             'comment_sort': ['top']
@@ -82,7 +82,7 @@ def write_channels(data: Channels, videos: List[Video]):
 
 
 def write_file(channel: Channel):
-    filename = 'data/' + channel.channel + ' - ' + channel.channel_id + '.json'
+    filename = 'data/' + channel.sanitised_channel() + ' - ' + channel.channel_id + '.json'
     with utils.create_and_write_file(filename) as file:
         file.write(utils.videos_to_json_string(channel.videos))
 

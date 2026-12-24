@@ -10,6 +10,9 @@ class Channel:
     channel_id: str
     videos: List[Video]
 
+    def sanitised_channel(self) -> str:
+        return self.channel.replace('/', ' ')
+
     def contains_video(self, url: str) -> bool:
         for video in self.videos:
             if video.webpage_url == url:
