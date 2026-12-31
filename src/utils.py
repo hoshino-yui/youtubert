@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 def comment_is_song_list(text):
-    return "\n" in text and re.search(r"\d:\d\d", text)
+    return "\n" in text and len(re.findall(r"\d:\d\d", text)) > 1
 
 
 def clean_filename(filename):
